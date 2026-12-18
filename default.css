@@ -420,12 +420,17 @@ h6 { font-size: 16px;}
 		justify-content: center;
 	}
 
+	/* let the "What I Do" box grow with its text on smaller screens */
+	#preview-shadow{
+		height: auto;
+	}
+
 }
 
 @media screen and (max-width: 400px){
 	#preview-shadow{
 		max-width: 280px;
-		height: 180px;
+		height: auto;
 		padding-left: 10px;
 		padding-top: 10px;
 	}
