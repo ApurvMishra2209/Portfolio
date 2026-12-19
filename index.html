@@ -253,7 +253,51 @@ h1,h2,h3,h4{font-family:var(--display);letter-spacing:-.02em;margin:0;font-weigh
 footer{padding:28px 0 40px;color:var(--dim);font-size:13.5px}
 footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 
+
+/* interactive architecture */
+.explore{margin:8px 0 36px}
+.explore-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.explore-head h3{font-size:22px}
+.explore-head p{margin:0;color:var(--muted);font-size:15px}
+.arch .zone{fill:none;stroke:rgba(255,255,255,.14);stroke-dasharray:6 6}
+.arch .wire{stroke:rgba(255,255,255,.2);transition:stroke .25s}
+.arch .wire.on{stroke:var(--blue)}
+.arch .node{cursor:pointer;outline:none}
+.arch .node rect{fill:#131A26;stroke:rgba(255,255,255,.16);transition:fill .2s,stroke .2s,opacity .2s}
+.arch .node text{transition:opacity .2s}
+.arch .node .n1{fill:#E8ECF3;font-size:15px;font-weight:600}
+.arch .node .n2{fill:#8E98AB;font-size:13px}
+.arch .node:hover rect{stroke:rgba(255,255,255,.35)}
+.arch .node:focus-visible rect{stroke:var(--blue);stroke-width:2}
+.arch .node.sel rect{fill:#18213A;stroke:var(--blue);stroke-width:1.6}
+.arch .node.sel .n2{fill:#C9D0DC}
+.arch.focus .node:not(.sel) rect{opacity:.55}
+.arch.focus .node:not(.sel) text{opacity:.55}
+.stackmap{display:none;list-style:none;margin:0;padding:0}
+.stackmap li{position:relative;padding-bottom:16px}
+.stackmap li:not(:last-child)::after{content:"";position:absolute;left:50%;bottom:3px;width:1px;height:12px;background:var(--line-2)}
+.stackmap button{width:100%;text-align:left;display:block;background:#131A26;border:1px solid var(--line-2);border-radius:12px;padding:14px 16px;color:var(--text);font:inherit;cursor:pointer}
+.stackmap button b{display:block;font:600 15.5px/1.3 var(--display)}
+.stackmap button span{font-size:13.5px;color:var(--muted)}
+.stackmap button[aria-pressed="true"]{border-color:var(--blue);background:#18213A}
+.detail{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;margin-top:22px;padding-top:22px;border-top:1px solid var(--line)}
+.detail.swap .d-main,.detail.swap .d-side{animation:swapin .28s ease}
+@keyframes swapin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.d-step{font:500 12.5px/1 var(--mono);color:var(--blue)}
+.detail h4{font-size:22px;margin:10px 0 8px}
+.detail p{margin:0 0 16px;color:var(--muted);max-width:60ch}
+.d-side{background:var(--bg-2);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.d-side h5{margin:0 0 8px;font:500 13px/1 var(--sans);color:var(--dim)}
+.d-side ul{margin:0;padding-left:18px;color:#C9D0DC;font-size:15px}
+.d-side li{margin:6px 0}
+.d-side li::marker{color:var(--blue)}
+
+/* polish */
+.nav ul a.active{color:var(--text);background:rgba(255,255,255,.07)}
+.tilt{transform-style:preserve-3d;transition:transform .25s ease}
+
 @media (max-width:1020px){
+  .detail{grid-template-columns:1fr}
   .nav ul{display:none}
   .hero{padding-top:120px}
   .hero .wrap{grid-template-columns:1fr}
@@ -278,7 +322,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
   .lane{min-height:0}
   .lane + .lane{border-left:0;border-top:1px solid var(--line)}
   .arch .wide{display:none}
-  .arch .tall{display:block;max-width:320px;margin:0 auto}
+  .stackmap{display:block}
+  .detail{grid-template-columns:1fr;gap:16px}
   .timeline::before{left:21px}
   .job{grid-template-columns:44px minmax(0,1fr);gap:14px}
   .job > .co{width:44px;height:44px;border-radius:11px}
@@ -289,6 +334,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
   html{scroll-behavior:auto}
   .playing .rec i{animation:none}
   .meter span{transition:none}
+  .detail.swap .d-main,.detail.swap .d-side{animation:none}
+  .tilt{transition:none}
 }
 </style>
 </head>
@@ -371,9 +418,73 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
         </div>
       </div>
 
+      <div class="explore" id="system">
+        <div class="explore-head">
+          <h3>Explore the system</h3>
+          <p>Select a component to see what it does and the decisions behind it.</p>
+        </div>
+        <div class="card arch">
+          <svg class="wide" viewBox="0 0 1100 330" aria-hidden="false" aria-label="System diagram. Select a component for details.">
+            <g font-family="Inter, sans-serif">
+              <rect class="zone" x="250" y="20" width="830" height="220" rx="14"/>
+              <text x="270" y="46" font-size="13" fill="#8E98AB" font-family="JetBrains Mono, monospace">AWS ECS / Singapore and UK</text>
+              <g fill="none" stroke-width="1.5">
+                <path class="wire" data-to="stream" id="pa" d="M210 98 C250 98 250 120 290 120"/>
+                <path class="wire" data-to="stream" id="pc" d="M210 174 C250 174 250 152 290 152"/>
+                <path class="wire" data-to="model" id="pm" d="M520 136 H580"/>
+                <path class="wire" data-to="text" id="pt" d="M810 136 H870"/>
+                <path class="wire tap" data-to="ops" d="M405 192 V262 M695 192 V262 M965 192 V262" stroke-dasharray="3 5"/>
+              </g>
+              <circle class="pulse" r="4" fill="#7092FF"><animateMotion dur="2.2s" repeatCount="indefinite"><mpath href="#pa"/></animateMotion></circle>
+              <circle class="pulse" r="4" fill="#3CD3B8"><animateMotion dur="2.6s" repeatCount="indefinite" begin=".5s"><mpath href="#pc"/></animateMotion></circle>
+              <circle class="pulse" r="4" fill="#7092FF"><animateMotion dur="1.4s" repeatCount="indefinite"><mpath href="#pm"/></animateMotion></circle>
+              <circle class="pulse" r="4" fill="#3CD3B8"><animateMotion dur="1.4s" repeatCount="indefinite" begin=".7s"><mpath href="#pt"/></animateMotion></circle>
+
+              <g class="node" data-id="audio" tabindex="0" role="button" aria-label="Call audio: agent channel">
+                <rect x="20" y="70" width="190" height="56" rx="10"/><text class="n1" x="40" y="103">Agent audio</text></g>
+              <g class="node" data-id="audio" tabindex="-1" role="button" aria-label="Call audio: customer channel">
+                <rect x="20" y="146" width="190" height="56" rx="10"/><text class="n1" x="40" y="179">Customer audio</text></g>
+              <g class="node" data-id="stream" tabindex="0" role="button" aria-label="Streaming service">
+                <rect x="290" y="80" width="230" height="112" rx="12"/><text class="n1" x="310" y="114">Streaming service</text>
+                <text class="n2" x="310" y="140">Python, asyncio, uvloop</text><text class="n2" x="310" y="162">WebSocket session per stream</text></g>
+              <g class="node" data-id="model" tabindex="0" role="button" aria-label="Speech model">
+                <rect x="580" y="80" width="230" height="112" rx="12"/><text class="n1" x="600" y="114">Speech model</text>
+                <text class="n2" x="600" y="140">Voxtral Mini 4B Realtime</text><text class="n2" x="600" y="162">vLLM on GPU</text></g>
+              <g class="node" data-id="text" tabindex="0" role="button" aria-label="Transcript">
+                <rect x="870" y="80" width="190" height="112" rx="12"/><text class="n1" x="890" y="114">Transcript</text>
+                <text class="n2" x="890" y="140">Partial and final text</text><text class="n2" x="890" y="162">while the call runs</text></g>
+              <g class="node" data-id="ops" tabindex="0" role="button" aria-label="Monitoring">
+                <rect x="290" y="262" width="770" height="50" rx="10"/><text class="n2" x="310" y="292">Monitoring: Prometheus, Grafana, Splunk, CloudWatch</text></g>
+              <text x="20" y="232" fill="#5E687B" font-size="12" font-family="JetBrains Mono, monospace">Contact-centre call</text>
+            </g>
+          </svg>
+
+          <ol class="stackmap" aria-label="System components">
+            <li><button type="button" data-id="audio"><b>Call audio</b><span>Agent and customer streams</span></button></li>
+            <li><button type="button" data-id="stream"><b>Streaming service</b><span>Python asyncio, WebSockets</span></button></li>
+            <li><button type="button" data-id="model"><b>Speech model</b><span>Voxtral Mini 4B on vLLM</span></button></li>
+            <li><button type="button" data-id="text"><b>Transcript</b><span>Partial and final text</span></button></li>
+            <li><button type="button" data-id="ops"><b>Monitoring</b><span>Prometheus, Grafana, Splunk</span></button></li>
+          </ol>
+
+          <div class="detail" id="detail" aria-live="polite">
+            <div class="d-main">
+              <span class="d-step" id="dStep"></span>
+              <h4 id="dTitle"></h4>
+              <p id="dBody"></p>
+              <div class="chips" id="dTech"></div>
+            </div>
+            <div class="d-side">
+              <h5>Decisions</h5>
+              <ul id="dDecisions"></ul>
+            </div>
+          </div>
+          <div class="legend"><span><i style="background:var(--blue)"></i>Agent channel</span><span><i style="background:var(--teal)"></i>Customer channel and transcript</span><span>Simplified view. Internal details are left out.</span></div>
+        </div>
+      </div>
+
       <div class="tabs" role="tablist" aria-label="Project details">
         <button role="tab" id="t1" aria-controls="p1" aria-selected="true">Live demo</button>
-        <button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Architecture</button>
         <button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">Engineering</button>
         <button role="tab" id="t4" aria-controls="p4" aria-selected="false" tabindex="-1">Results</button>
       </div>
@@ -389,59 +500,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
             <div class="lane cust" id="laneC"><header><b>Customer</b><div class="meter" aria-hidden="true"></div></header><ol class="lines" aria-live="polite"></ol></div>
           </div>
           <div class="note">Simulated with a made-up call to show the behaviour: partial text appears as people speak, then is replaced by final text. No real customer data.</div>
-        </div>
-      </div>
-
-      <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
-        <div class="card arch">
-          <svg class="wide" viewBox="0 0 1100 330" role="img" aria-label="Agent and customer audio go to a streaming service on AWS ECS, then to a speech model on vLLM. Partial and final transcripts stream back. Monitoring with Prometheus, Grafana, Splunk and CloudWatch.">
-            <g font-family="Inter, sans-serif">
-              <rect x="250" y="20" width="830" height="220" rx="14" fill="none" stroke="rgba(255,255,255,.14)" stroke-dasharray="6 6"/>
-              <text x="270" y="46" font-size="13" fill="#8E98AB" font-family="JetBrains Mono, monospace">AWS ECS / Singapore and UK</text>
-              <g fill="#131A26" stroke="rgba(255,255,255,.16)">
-                <rect x="20" y="70" width="190" height="56" rx="10"/><rect x="20" y="146" width="190" height="56" rx="10"/>
-                <rect x="290" y="80" width="230" height="112" rx="12"/><rect x="580" y="80" width="230" height="112" rx="12"/>
-                <rect x="870" y="80" width="190" height="112" rx="12"/><rect x="290" y="262" width="770" height="50" rx="10"/>
-              </g>
-              <g fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1.5">
-                <path id="pa" d="M210 98 C250 98 250 120 290 120"/><path id="pc" d="M210 174 C250 174 250 152 290 152"/>
-                <path id="pm" d="M520 136 H580"/><path id="pt" d="M810 136 H870"/>
-                <path d="M405 192 V262 M695 192 V262 M965 192 V262" stroke-dasharray="3 5"/>
-              </g>
-              <circle r="4" fill="#7092FF"><animateMotion dur="2.2s" repeatCount="indefinite"><mpath href="#pa"/></animateMotion></circle>
-              <circle r="4" fill="#3CD3B8"><animateMotion dur="2.6s" repeatCount="indefinite" begin=".5s"><mpath href="#pc"/></animateMotion></circle>
-              <circle r="4" fill="#7092FF"><animateMotion dur="1.4s" repeatCount="indefinite"><mpath href="#pm"/></animateMotion></circle>
-              <circle r="4" fill="#3CD3B8"><animateMotion dur="1.4s" repeatCount="indefinite" begin=".7s"><mpath href="#pt"/></animateMotion></circle>
-              <g fill="#E8ECF3" font-size="15" font-weight="600">
-                <text x="40" y="103">Agent audio</text><text x="40" y="179">Customer audio</text>
-                <text x="310" y="114">Streaming service</text><text x="600" y="114">Speech model</text><text x="890" y="114">Transcript</text>
-              </g>
-              <g fill="#8E98AB" font-size="13">
-                <text x="310" y="140">Python, asyncio, uvloop</text><text x="310" y="162">WebSocket session per stream</text>
-                <text x="600" y="140">Voxtral Mini 4B Realtime</text><text x="600" y="162">vLLM on GPU, KV-cache tuned</text>
-                <text x="890" y="140">Partial and final text</text><text x="890" y="162">while the call runs</text>
-                <text x="310" y="292">Monitoring: Prometheus, Grafana, Splunk, CloudWatch (latency, GPU memory, open sessions)</text>
-              </g>
-              <text x="20" y="232" fill="#5E687B" font-size="12" font-family="JetBrains Mono, monospace">Contact-centre call</text>
-            </g>
-          </svg>
-          <svg class="tall" viewBox="0 0 320 560" role="img" aria-label="Call audio goes to a streaming service, then a speech model on vLLM, then a live transcript, monitored with Prometheus, Grafana and Splunk.">
-            <g font-family="Inter, sans-serif">
-              <g fill="#131A26" stroke="rgba(255,255,255,.16)">
-                <rect x="10" y="10" width="300" height="70" rx="10"/><rect x="10" y="120" width="300" height="80" rx="10"/>
-                <rect x="10" y="240" width="300" height="80" rx="10"/><rect x="10" y="360" width="300" height="80" rx="10"/>
-                <rect x="10" y="480" width="300" height="66" rx="10" stroke-dasharray="5 5"/>
-              </g>
-              <g stroke="rgba(255,255,255,.25)" stroke-width="1.5"><path id="v1" d="M160 80 V120"/><path id="v2" d="M160 200 V240"/><path id="v3" d="M160 320 V360"/></g>
-              <circle r="4" fill="#7092FF"><animateMotion dur="1.2s" repeatCount="indefinite"><mpath href="#v1"/></animateMotion></circle>
-              <circle r="4" fill="#7092FF"><animateMotion dur="1.2s" repeatCount="indefinite" begin=".4s"><mpath href="#v2"/></animateMotion></circle>
-              <circle r="4" fill="#3CD3B8"><animateMotion dur="1.2s" repeatCount="indefinite" begin=".8s"><mpath href="#v3"/></animateMotion></circle>
-              <g fill="#E8ECF3" font-size="16" font-weight="600"><text x="28" y="40">Call audio</text><text x="28" y="152">Streaming service</text><text x="28" y="272">Speech model</text><text x="28" y="392">Transcript</text></g>
-              <g fill="#8E98AB" font-size="13.5"><text x="28" y="62">Agent and customer streams</text><text x="28" y="176">Python asyncio, WebSockets</text><text x="28" y="296">Voxtral Mini 4B on vLLM, GPU</text><text x="28" y="416">Partial and final text, live</text>
-              <text x="28" y="508">AWS ECS, Singapore and UK</text><text x="28" y="530">Prometheus, Grafana, Splunk</text></g>
-            </g>
-          </svg>
-          <div class="legend"><span><i style="background:var(--blue)"></i>Agent channel</span><span><i style="background:var(--teal)"></i>Customer channel and transcript</span><span>Simplified view. Internal details are left out.</span></div>
         </div>
       </div>
 
@@ -727,6 +785,74 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
     (function loop(){if(vis){t+=.02;draw()}requestAnimationFrame(loop)})();
   }else{
     document.querySelectorAll('animateMotion').forEach(function(a){a.parentNode.remove()});
+  }
+
+
+  /* interactive architecture */
+  var info={
+    audio:{step:'1 of 5',title:'Call audio',body:'Each call arrives as two separate audio streams, one for the agent and one for the customer. Keeping them apart means every line of the transcript is already labelled with who said it.',tech:['Two streams per call','16 kHz PCM','Short audio chunks'],dec:['Two WebSocket sessions per call, one per speaker','Earlier prototype took 8 kHz telephone audio and upsampled it to 16 kHz']},
+    stream:{step:'2 of 5',title:'Streaming service',body:'A Python service that holds one WebSocket session per audio stream, sends audio to the model and passes text back. A single asyncio worker handles many sessions at once.',tech:['Python','asyncio','uvloop','WebSockets','AWS ECS'],dec:['uvloop for faster asyncio scheduling','SO_REUSEPORT so new connections spread evenly across workers','File-descriptor limits raised for 1,000 open connections','Explicit session lifecycle so finished calls free resources']},
+    model:{step:'3 of 5',title:'Speech model',body:'Voxtral Mini 4B Realtime, served with vLLM on GPU. It reads audio as it arrives and returns text without waiting for the speaker to finish.',tech:['Voxtral Mini 4B Realtime','vLLM','GPU','Realtime API'],dec:['Moved from Whisper to Voxtral for true streaming output','Temperature 0 for stable, repeatable text','KV cache cleared with a hybrid, debounced strategy: about 72% fewer clears than silence detection alone']},
+    text:{step:'4 of 5',title:'Transcript',body:'Text comes back in two forms. Partial text appears while someone is still speaking and is then replaced by final text once the phrase is complete.',tech:['Partial results','Final results','Per-speaker lines'],dec:['Partial text keeps the transcript feeling live','Final text is what gets stored and searched']},
+    ops:{step:'5 of 5',title:'Monitoring',body:'Dashboards and alerts track latency, GPU memory and how many sessions are open, so problems show up before callers notice them.',tech:['Prometheus','Grafana','DCGM','Splunk','CloudWatch','Locust'],dec:['P99 latency from Prometheus histograms','GPU memory from DCGM, since CloudWatch does not report it','Concurrent sessions tracked in Splunk','Load tested for 10 hours at 100 concurrent callers before launch']}
+  };
+  var arch=document.querySelector('.arch'),detail=document.getElementById('detail');
+  var nodes=[].slice.call(document.querySelectorAll('.arch .node')),maps=[].slice.call(document.querySelectorAll('.stackmap button'));
+  var order=['audio','stream','model','text','ops'];
+  function show(id,anim){
+    var d=info[id];if(!d)return;
+    document.getElementById('dStep').textContent=d.step;
+    document.getElementById('dTitle').textContent=d.title;
+    document.getElementById('dBody').textContent=d.body;
+    document.getElementById('dTech').innerHTML=d.tech.map(function(t){return '<span>'+t+'</span>'}).join('');
+    document.getElementById('dDecisions').innerHTML=d.dec.map(function(t){return '<li>'+t+'</li>'}).join('');
+    arch.classList.add('focus');
+    nodes.forEach(function(n){n.classList.toggle('sel',n.dataset.id===id);n.setAttribute('aria-pressed',n.dataset.id===id)});
+    maps.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.id===id)});
+    var upto=order.indexOf(id);
+    document.querySelectorAll('.arch .wire').forEach(function(w){var i=order.indexOf(w.dataset.to);w.classList.toggle('on',id==='ops'?w.dataset.to==='ops':(i<=upto&&w.dataset.to!=='ops'))});
+    if(anim&&!reduce){detail.classList.remove('swap');void detail.offsetWidth;detail.classList.add('swap')}
+  }
+  nodes.forEach(function(n){
+    n.addEventListener('click',function(){show(n.dataset.id,true)});
+    n.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();show(n.dataset.id,true)}});
+  });
+  maps.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.id,true)})});
+  show('model',false);
+
+  /* active section in nav */
+  var navLinks=[].slice.call(document.querySelectorAll('.nav ul a'));
+  var secs=navLinks.map(function(a){return document.querySelector(a.getAttribute('href'))});
+  var spy=new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting){navLinks.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id)})}});
+  },{rootMargin:'-45% 0px -50% 0px'});
+  secs.forEach(function(s){if(s)spy.observe(s)});
+
+  /* count-up numbers */
+  document.querySelectorAll('.res .v,.win .v').forEach(function(el){el.dataset.final=el.textContent.trim()});
+  function countUp(el){
+    if(el.dataset.done)return;el.dataset.done=1;
+    var raw=el.dataset.final,m=raw.match(/^(~?)([\d,.]+)(.*)$/);if(!m)return;
+    var target=parseFloat(m[2].replace(/,/g,'')),dec=(m[2].split('.')[1]||'').length,comma=m[2].indexOf(',')>-1,t0=null;
+    function f(v){var s=v.toFixed(dec);return comma?Number(s).toLocaleString('en-US'):s}
+    function tick(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/900),e=1-Math.pow(1-p,3);el.textContent=m[1]+f(target*e)+m[3];if(p<1)requestAnimationFrame(tick)}
+    requestAnimationFrame(tick);
+  }
+  if(!reduce){
+    var cu=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){countUp(e.target);cu.unobserve(e.target)}})},{threshold:.6});
+    document.querySelectorAll('.res .v,.win .v').forEach(function(el){cu.observe(el)});
+  }
+  document.querySelectorAll('[role=tab]').forEach(function(t){t.addEventListener('click',function(){
+    if(reduce)return;document.querySelectorAll('#'+t.getAttribute('aria-controls')+' .res .v').forEach(countUp);
+  })});
+
+  /* subtle 3D tilt on fine pointers */
+  if(!reduce&&matchMedia('(pointer: fine)').matches){
+    document.querySelectorAll('.proj,.portrait .frame').forEach(function(el){
+      el.classList.add('tilt');
+      el.addEventListener('pointermove',function(e){var r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform='perspective(900px) rotateX('+(-y*4)+'deg) rotateY('+(x*5)+'deg)'});
+      el.addEventListener('pointerleave',function(){el.style.transform=''});
+    });
   }
 
   var tabs=[].slice.call(document.querySelectorAll('[role=tab]'));
