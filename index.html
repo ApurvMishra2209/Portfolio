@@ -3,254 +3,802 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Apurv Mishra</title>
-<meta name="description" content="Apurv Mishra is a software engineer at HSBC in Pune, working on real-time speech-to-text systems and backend services.">
-<meta property="og:title" content="Apurv Mishra">
-<meta property="og:description" content="Software engineer at HSBC, Pune. Real-time speech-to-text systems and backend services.">
-<meta property="og:image" content="https://apurvmishra2209.github.io/Portfolio/assets/apurv-avatar.jpg">
+<title>Apurv Mishra | AI &amp; Backend Engineer</title>
+<meta name="description" content="Apurv Mishra, AI and Backend Engineer (AVP) at HSBC, Pune. Real-time speech-to-text in production in Singapore and the UK. Java, Spring Boot, Python, vLLM, AWS.">
+<meta property="og:title" content="Apurv Mishra | AI &amp; Backend Engineer">
+<meta property="og:description" content="Real-time speech-to-text at HSBC, live in Singapore and the UK.">
+<meta property="og:image" content="https://apurvmishra2209.github.io/Portfolio/assets/apurv-office.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#07090E">
 <link rel="icon" href="assets/apurv-avatar.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#FFFFFF;
-  --ink:#1C2430;
-  --muted:#5F6B7A;
-  --line:#E4E7EB;
-  --panel:#F6F7F9;
-  --link:#2B5A8C;
-  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
-  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
-}
-@media (prefers-color-scheme:dark){
-  :root{--bg:#14181F;--ink:#E3E7ED;--muted:#A2ACBA;--line:#2A313C;--panel:#1A2029;--link:#8DB4E2}
+  --bg:#07090E;
+  --bg-2:#0B0F17;
+  --card:#0F141E;
+  --card-2:#131A26;
+  --line:rgba(255,255,255,.08);
+  --line-2:rgba(255,255,255,.14);
+  --text:#E8ECF3;
+  --muted:#8E98AB;
+  --dim:#5E687B;
+  --blue:#7092FF;
+  --teal:#3CD3B8;
+  --display:"Sora",system-ui,sans-serif;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --wrap:1200px;
+  --g:clamp(16px,4vw,40px);
 }
 *,*::before,*::after{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.7 var(--sans);-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16.5px/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{max-width:100%;display:block;height:auto}
-a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:3px}
-a:hover{text-decoration-thickness:2px}
-:focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:2px}
-.page{max-width:880px;margin:0 auto;padding:clamp(40px,8vw,88px) clamp(16px,5vw,40px) 64px}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:6px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--g)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--blue);color:#000;padding:8px 12px;z-index:50}
+.skip:focus{left:8px}
+h1,h2,h3,h4{font-family:var(--display);letter-spacing:-.02em;margin:0;font-weight:600}
+.progress{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--blue),var(--teal));z-index:40}
 
-.intro{display:grid;grid-template-columns:96px minmax(0,1fr);gap:28px;align-items:center;margin-bottom:28px}
-.intro img{width:96px;height:96px;border-radius:50%;object-fit:cover}
-.intro h1{margin:0;font:600 34px/1.15 var(--serif);letter-spacing:-.01em}
-.intro p{margin:4px 0 0;color:var(--muted)}
-.contact{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0;padding:0;list-style:none;font-size:15.5px}
+.nav{position:fixed;top:14px;left:0;right:0;z-index:30;pointer-events:none}
+.nav .bar{pointer-events:auto;max-width:calc(var(--wrap) - 2*var(--g));margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:10px 12px 10px 16px;border:1px solid var(--line);border-radius:14px;background:rgba(11,15,23,.72);backdrop-filter:blur(14px) saturate(1.3);width:calc(100% - 2*var(--g))}
+.mark{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 15px/1 var(--display)}
+.mark img{width:30px;height:30px;border-radius:50%;object-fit:cover}
+.nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+.nav ul a{display:block;padding:8px 12px;border-radius:8px;font-size:14.5px;color:var(--muted);text-decoration:none}
+.nav ul a:hover{color:var(--text);background:rgba(255,255,255,.05)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:10px;font:500 15px/1 var(--sans);text-decoration:none;border:1px solid transparent;cursor:pointer;white-space:nowrap}
+.btn svg{width:17px;height:17px}
+.btn-main{background:var(--text);color:#07090E}
+.btn-main:hover{background:#fff}
+.btn-line{border-color:var(--line-2);color:var(--text);background:rgba(255,255,255,.02)}
+.btn-line:hover{border-color:rgba(255,255,255,.3);background:rgba(255,255,255,.05)}
+.nav .btn{padding:9px 14px;font-size:14px}
 
-.about p{margin:0 0 16px;max-width:64ch}
-section{margin-top:64px}
-h2{font:600 22px/1.3 var(--serif);margin:0 0 24px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.hero{position:relative;padding:150px 0 80px;overflow:hidden}
+.hero::before{content:"";position:absolute;top:-200px;right:-200px;width:780px;height:780px;background:radial-gradient(closest-side,rgba(112,146,255,.16),transparent);pointer-events:none}
+#waves{position:absolute;left:0;right:0;bottom:0;width:100%;height:260px;opacity:.55;pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(32px,6vw,80px);align-items:center}
+.where{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:var(--muted);margin-bottom:22px}
+.hero h1{font-size:clamp(44px,7vw,88px);line-height:.98;letter-spacing:-.045em;font-weight:700}
+.hero .role{font:500 clamp(19px,2vw,24px)/1.35 var(--display);color:var(--muted);margin:18px 0 0;letter-spacing:-.01em}
+.hero .role b{color:var(--text);font-weight:600}
+.hero p.sum{max-width:56ch;color:var(--muted);margin:22px 0 32px;font-size:17px}
+.hero p.sum b{color:var(--text);font-weight:500}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.portrait{position:relative;margin:0}
+.portrait .frame{border-radius:22px;overflow:hidden;border:1px solid var(--line-2);background:var(--card)}
+.portrait img{aspect-ratio:4/5;object-fit:cover;width:100%}
+.portrait .cap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-top:1px solid var(--line);font-size:13.5px;color:var(--muted)}
+.portrait .cap b{color:var(--text);font-weight:500}
+.live{display:inline-flex;align-items:center;gap:7px;color:var(--teal);font-weight:500}
+.live i{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px rgba(60,211,184,.15)}
 
-.entry{display:grid;grid-template-columns:150px minmax(0,1fr);gap:28px;padding:0 0 28px}
-.entry + .entry{padding-top:28px;border-top:1px solid var(--line)}
-.meta{font-size:14.5px;color:var(--muted);line-height:1.5}
-.entry h3{margin:0;font:600 19px/1.35 var(--serif)}
-.entry .sub{margin:2px 0 10px;color:var(--muted);font-size:15.5px}
-.entry p{margin:0 0 12px;max-width:62ch}
-.entry ul{margin:0 0 12px;padding-left:20px;max-width:62ch}
-.entry li{margin:4px 0}
-.stack{font-size:14.5px;color:var(--muted)}
-.stack span{color:var(--ink)}
+.logos{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg-2)}
+.logos .wrap{display:grid;grid-template-columns:auto 1fr;gap:clamp(20px,5vw,56px);align-items:center;padding-top:26px;padding-bottom:26px}
+.logos p{margin:0;font-size:13.5px;color:var(--dim);max-width:12ch;line-height:1.4}
+.logos ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.logos li{display:flex;align-items:center;gap:12px;font:600 17px/1.2 var(--display);color:#C9D0DC}
+.logos li small{display:block;font:400 12.5px/1.3 var(--sans);color:var(--dim);margin-top:3px}
+.co{width:42px;height:42px;flex:0 0 42px;border-radius:10px;background:#fff;display:grid;place-items:center;overflow:hidden}
+.co img{width:100%;height:100%;object-fit:contain;padding:6px}
+.co.sm{width:22px;height:22px;flex-basis:22px;border-radius:6px}
+.co.sm img{padding:2px}
+.co.md{width:32px;height:32px;flex-basis:32px;border-radius:8px}
+.co.dark{background:#1B1F27}
+.co.dark img{object-fit:cover;padding:0}
+.mono{display:grid;place-items:center;width:100%;height:100%;font:700 12px/1 var(--display);color:#07090E}
 
-.feature h3{font-size:22px}
-.feature h4{margin:22px 0 6px;font:600 15px/1.4 var(--sans)}
-figure{margin:20px 0 8px}
-.diagram{border:1px solid var(--line);border-radius:6px;padding:18px;background:var(--panel);color:var(--ink)}
-figure svg{width:100%;height:auto;display:block}
-figure .tall{display:none}
-figcaption{font-size:14px;color:var(--muted);margin-top:8px}
-table{border-collapse:collapse;width:100%;max-width:62ch;font-size:15.5px;margin:6px 0 14px}
-th,td{text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-weight:500;color:var(--muted);width:42%}
+.sec{padding:clamp(80px,10vw,130px) 0}
+.sec.tight{padding-top:0}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:clamp(36px,5vw,56px)}
+.eyebrow{display:block;font:500 13.5px/1 var(--mono);color:var(--blue);margin-bottom:16px}
+.head h2{font-size:clamp(32px,4.4vw,54px);line-height:1.04;letter-spacing:-.035em}
+.head p{margin:0;color:var(--muted);font-size:17px;max-width:52ch}
 
-.list{list-style:none;margin:0;padding:0}
-.list li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:28px;padding:10px 0;border-bottom:1px solid var(--line)}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--x,50%) var(--y,0%),rgba(112,146,255,.10),transparent 60%);opacity:0;transition:opacity .25s;pointer-events:none}
+.card:hover::before{opacity:1}
+
+.case-top{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;margin-bottom:20px}
+.case-intro{padding:30px}
+.co-row{display:flex;align-items:center;gap:12px;margin-bottom:18px;font-size:14px;color:var(--muted)}
+.case-intro h3{font-size:clamp(24px,2.6vw,32px);line-height:1.15;margin-bottom:14px}
+.case-intro p{margin:0 0 12px;color:var(--muted);max-width:62ch}
+.facts dl{margin:0}
+.facts div{padding:18px 22px;border-bottom:1px solid var(--line)}
+.facts div:last-child{border-bottom:0}
+.facts dt{font-size:13px;color:var(--dim)}
+.facts dd{margin:3px 0 0;font:500 16px/1.35 var(--display)}
+
+.tabs{display:flex;gap:4px;padding:6px;border:1px solid var(--line);border-radius:12px;background:var(--bg-2);width:max-content;max-width:100%;overflow-x:auto;margin-bottom:16px}
+.tabs button{font:500 14.5px/1 var(--sans);color:var(--muted);background:none;border:0;padding:10px 16px;border-radius:8px;cursor:pointer;white-space:nowrap}
+.tabs button:hover{color:var(--text)}
+.tabs button[aria-selected="true"]{background:var(--card-2);color:var(--text);box-shadow:inset 0 0 0 1px var(--line-2)}
+.panel[hidden]{display:none}
+
+.console .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.console .left{display:flex;align-items:center;gap:14px;font:400 13px/1 var(--mono);color:var(--muted)}
+.rec{display:inline-flex;align-items:center;gap:8px;color:var(--text)}
+.rec i{width:8px;height:8px;border-radius:50%;background:var(--dim)}
+.playing .rec i{background:#FF5A6A;animation:blink 1.2s ease-in-out infinite}
+@keyframes blink{50%{opacity:.3}}
+.ctrl{display:flex;gap:8px}
+.ctrl button{font:500 13px/1 var(--sans);color:var(--text);background:var(--card-2);border:1px solid var(--line-2);border-radius:8px;padding:8px 12px;cursor:pointer}
+.ctrl button:hover{border-color:rgba(255,255,255,.3)}
+.lanes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.lane{padding:18px 20px 22px;min-height:300px}
+.lane + .lane{border-left:1px solid var(--line)}
+.lane header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;font-size:14px}
+.lane header b{color:var(--text);font-weight:500;display:flex;align-items:center;gap:8px}
+.lane header b::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--blue)}
+.lane.cust header b::before{background:var(--teal)}
+.meter{display:flex;align-items:center;gap:2px;height:20px}
+.meter span{width:3px;border-radius:2px;background:rgba(255,255,255,.12);height:20%;transition:height .1s linear}
+.lane.on .meter span{background:var(--blue)}
+.lane.cust.on .meter span{background:var(--teal)}
+.lines{list-style:none;margin:0;padding:0;font:400 14px/1.6 var(--mono);color:#D6DDEA}
+.lines li{padding:8px 0;border-bottom:1px dashed var(--line)}
+.lines li:last-child{border-bottom:0}
+.lines .t{display:block;font-size:11.5px;color:var(--dim)}
+.lines .partial{color:var(--muted)}
+.lines .tag{font-size:10.5px;margin-left:6px;padding:1px 6px;border-radius:4px;background:rgba(255,255,255,.06);color:var(--muted);vertical-align:1px}
+.lines .tag.final{background:rgba(60,211,184,.12);color:var(--teal)}
+.console .note{padding:12px 20px;border-top:1px solid var(--line);font-size:12.5px;color:var(--dim)}
+
+.arch{padding:26px}
+.arch svg{width:100%;height:auto;display:block}
+.arch .tall{display:none}
+.legend{display:flex;flex-wrap:wrap;gap:18px;margin-top:16px;font-size:13px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:8px;height:8px;border-radius:50%}
+
+.notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.note-card{padding:24px}
+.note-card .k{font:500 12.5px/1 var(--mono);color:var(--blue)}
+.note-card h4{font-size:19px;margin:12px 0 8px}
+.note-card p{margin:0;color:var(--muted);font-size:15.5px}
+
+.results{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.res{padding:24px}
+.res .v{font:700 38px/1 var(--display);letter-spacing:-.04em}
+.res h4{font:500 15px/1.35 var(--sans);margin:12px 0 4px}
+.res p{margin:0;color:var(--muted);font-size:14px}
+.cmp{margin-top:16px;display:grid;gap:8px;font-size:12px;color:var(--muted)}
+.cmp .r{display:grid;grid-template-columns:84px minmax(0,1fr);gap:8px;align-items:center}
+.cmp .t{height:6px;background:rgba(255,255,255,.07);border-radius:3px;overflow:hidden}
+.cmp .f{height:100%;background:var(--blue);border-radius:3px}
+.cmp .f.g{background:var(--teal)}
+.stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.stack span{font:400 13px/1 var(--mono);color:var(--muted);border:1px solid var(--line);border-radius:7px;padding:7px 10px}
+
+.timeline{list-style:none;margin:0;padding:0;position:relative}
+.timeline::before{content:"";position:absolute;left:27px;top:12px;bottom:12px;width:1px;background:linear-gradient(var(--line-2),transparent)}
+.job{position:relative;display:grid;grid-template-columns:56px minmax(0,1fr);gap:22px;padding-bottom:22px}
+.job > .co{width:56px;height:56px;border-radius:14px;position:relative;z-index:1;box-shadow:0 0 0 6px var(--bg)}
+.job .card{display:grid;grid-template-columns:minmax(0,1fr) 280px}
+.job .body{padding:24px 26px}
+.job .top{display:flex;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;align-items:baseline}
+.job h3{font-size:20px}
+.job .date{font:400 13px/1 var(--mono);color:var(--muted)}
+.job .org{color:var(--muted);margin:4px 0 12px;font-size:15px}
+.job ul{margin:0;padding-left:18px;color:#C9D0DC;font-size:15.5px}
+.job li{margin:5px 0}
+.job li::marker{color:var(--dim)}
+.job .pic{border-left:1px solid var(--line);background:var(--bg-2);overflow:hidden;min-height:180px}
+.job .pic img{width:100%;height:100%;object-fit:cover;opacity:.85}
+.job .pic.brand{display:grid;place-items:center;padding:24px;background:radial-gradient(closest-side,rgba(112,146,255,.12),transparent),var(--bg-2)}
+.job .pic.brand .co{width:88px;height:88px;flex-basis:88px;border-radius:22px}
+.job .pic.brand .co img{padding:12px}
+.now{display:inline-block;font:500 12px/1 var(--sans);color:var(--teal);background:rgba(60,211,184,.1);border:1px solid rgba(60,211,184,.25);padding:5px 9px;border-radius:999px;margin-left:10px;vertical-align:3px;letter-spacing:0}
+
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.proj{display:flex;flex-direction:column}
+.proj.w3{grid-column:span 3}.proj.w2{grid-column:span 2}.proj.w4{grid-column:span 4}
+.proj .media{aspect-ratio:16/9;border-bottom:1px solid var(--line);background:var(--bg-2);overflow:hidden}
+.proj.w2 .media{aspect-ratio:auto;flex:1;min-height:200px}
+.proj.w2 .media svg{height:100%}
+.proj .media img{width:100%;height:100%;object-fit:cover;object-position:top}
+.proj .media svg{width:100%;height:100%;display:block}
+.proj .txt{padding:22px 24px 24px;display:flex;flex-direction:column;flex:1}
+.proj .co-tag{font:500 12.5px/1 var(--mono);color:var(--dim)}
+.proj h3{font-size:20px;margin:10px 0 8px}
+.proj p{margin:0 0 14px;color:var(--muted);font-size:15.5px}
+.proj a.src{font-size:14px;color:var(--blue);text-decoration:none;margin-bottom:14px}
+.proj a.src:hover{text-decoration:underline}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.chips span{font:400 12px/1 var(--mono);color:var(--muted);background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:6px;padding:6px 8px}
+
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.sk{padding:24px}
+.sk h3{font:500 15px/1.3 var(--sans);margin-bottom:18px;color:var(--muted);letter-spacing:0}
+.sk ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.sk li{display:flex;align-items:center;gap:10px;font-size:15px}
+.ic{width:30px;height:30px;flex:0 0 30px;border-radius:8px;background:rgba(255,255,255,.06);border:1px solid var(--line);display:grid;place-items:center;font:600 10px/1 var(--mono);color:var(--muted);overflow:hidden}
+.ic img{width:18px;height:18px}
+.ic .mono{color:var(--muted);font:600 10px/1 var(--mono)}
+
+.recog{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:16px}
+.award{margin:0}
+.award img{width:100%;aspect-ratio:4/3.3;object-fit:cover;opacity:.92}
+.award figcaption{padding:18px 22px}
+.award b{display:block;font:600 17px/1.3 var(--display)}
+.award span{color:var(--muted);font-size:14.5px}
+.rcol{display:grid;gap:16px;align-content:start}
+.wins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.win{padding:22px}
+.win .v{font:700 34px/1 var(--display);letter-spacing:-.03em}
+.win span{display:block;color:var(--muted);font-size:14px;margin-top:8px}
+.list{padding:8px 22px 10px}
+.list h3{font:500 14.5px/1.3 var(--sans);color:var(--muted);letter-spacing:0;margin:16px 0 4px}
+.list ul{list-style:none;margin:0;padding:0}
+.list li{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
 .list li:last-child{border-bottom:0}
-footer{margin-top:72px;padding-top:20px;border-top:1px solid var(--line);font-size:14.5px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.list li > span:last-child{color:var(--muted);font-size:14px;white-space:nowrap}
+.list a{color:var(--blue);font-size:14px;text-decoration:none;white-space:nowrap}
+.list a:hover{text-decoration:underline}
 
-@media (max-width:640px){
-  body{font-size:16.5px}
-  .intro{grid-template-columns:72px minmax(0,1fr);gap:18px}
-  .intro img{width:72px;height:72px}
-  .intro h1{font-size:28px}
-  .entry,.list li{grid-template-columns:1fr;gap:4px}
-  figure .wide{display:none}
-  figure .tall{display:block;max-width:300px;margin:0 auto}
+.contact{padding:clamp(36px,6vw,64px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:end}
+.contact h2{font-size:clamp(30px,4.2vw,52px);line-height:1.05;letter-spacing:-.035em}
+.contact p{color:var(--muted);margin:14px 0 0;max-width:46ch}
+.contact .mail{display:block;font:600 clamp(20px,2.4vw,28px)/1.2 var(--display);text-decoration:none;margin-bottom:18px;word-break:break-all}
+.contact .mail:hover{color:var(--blue)}
+.social{display:flex;flex-wrap:wrap;gap:10px}
+footer{padding:28px 0 40px;color:var(--dim);font-size:13.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+@media (max-width:1020px){
+  .nav ul{display:none}
+  .hero{padding-top:120px}
+  .hero .wrap{grid-template-columns:1fr}
+  .portrait{max-width:420px}
+  .logos ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .head{grid-template-columns:1fr;gap:14px}
+  .case-top{grid-template-columns:1fr}
+  .results{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .job .card{grid-template-columns:1fr}
+  .job .pic{border-left:0;border-top:1px solid var(--line);aspect-ratio:16/6;min-height:0}
+  .job .pic.brand{display:none}
+  .bento{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .proj.w3,.proj.w2,.proj.w4{grid-column:span 1}
+  .skills{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .recog,.contact{grid-template-columns:1fr}
+}
+@media (max-width:680px){
+  #waves{display:none}
+  .logos .wrap{grid-template-columns:1fr}
+  .logos p{max-width:none}
+  .lanes,.notes,.results,.bento,.skills{grid-template-columns:1fr}
+  .lane{min-height:0}
+  .lane + .lane{border-left:0;border-top:1px solid var(--line)}
+  .arch .wide{display:none}
+  .arch .tall{display:block;max-width:320px;margin:0 auto}
+  .timeline::before{left:21px}
+  .job{grid-template-columns:44px minmax(0,1fr);gap:14px}
+  .job > .co{width:44px;height:44px;border-radius:11px}
+  .job .body{padding:20px}
+  .list li{flex-direction:column;gap:2px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .playing .rec i{animation:none}
+  .meter span{transition:none}
 }
 </style>
 </head>
 <body>
-<main class="page">
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
 
-  <header class="intro">
-    <img src="assets/apurv-avatar.jpg" alt="Apurv Mishra" width="96" height="96">
-    <div>
-      <h1>Apurv Mishra</h1>
-      <p>Software Engineer, AI (AVP) at HSBC, Pune</p>
+<header class="nav">
+  <div class="bar">
+    <a class="mark" href="#top"><img src="assets/apurv-avatar.jpg" alt="">Apurv Mishra</a>
+    <nav aria-label="Main"><ul>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul></nav>
+    <a class="btn btn-main" href="Apurv_Mishra_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <canvas id="waves" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <div>
+        <div class="where"><span class="co sm"><img src="https://www.google.com/s2/favicons?domain=hsbc.com&amp;sz=64" alt="" data-mono="H"></span>Currently at HSBC, Pune</div>
+        <h1>Apurv Mishra</h1>
+        <p class="role"><b>AI &amp; Backend Engineer</b>, Consultant Specialist (AVP)</p>
+        <p class="sum">I build the systems behind <b>real-time speech-to-text</b> for HSBC contact centres, now in production in Singapore and the UK. Five years across banking and enterprise software: <b>Java and Spring Boot</b> services, <b>Python streaming</b> and <b>LLM serving on AWS</b>.</p>
+        <div class="actions">
+          <a class="btn btn-main" href="#work">View work</a>
+          <a class="btn btn-line" href="Apurv_Mishra_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+          <a class="btn btn-line" href="https://www.linkedin.com/in/apurv-mishra-sde" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zm6.5 0h3.8v1.5h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1v5.45h-4v-4.83c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.91h-4z"/></svg>LinkedIn</a>
+          <a class="btn btn-line" href="https://github.com/ApurvMishra2209" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>GitHub</a>
+        </div>
+      </div>
+      <figure class="portrait">
+        <div class="frame">
+          <img src="assets/apurv-office.jpg" alt="Apurv Mishra" width="900" height="1132">
+          <figcaption class="cap"><b>Pune, India</b><span class="live"><i></i>Voice AI live in SG and UK</span></figcaption>
+        </div>
+      </figure>
     </div>
-  </header>
-
-  <ul class="contact">
-    <li><a href="mailto:apurv3666@gmail.com">apurv3666@gmail.com</a></li>
-    <li><a href="https://www.linkedin.com/in/apurv-mishra-sde" target="_blank" rel="noopener">LinkedIn</a></li>
-    <li><a href="https://github.com/ApurvMishra2209" target="_blank" rel="noopener">GitHub</a></li>
-    <li><a href="Apurv_Mishra_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a></li>
-  </ul>
-
-  <section class="about" style="margin-top:36px">
-    <p>I'm a software engineer with five years of experience in banking and enterprise software. At HSBC I work on a real-time speech-to-text system for contact centres, which runs in production in Singapore and the UK.</p>
-    <p>Before that I built backend services in Java and Spring Boot at UKG and BNY. Most of my work sits where services meet infrastructure: streaming, model serving, load testing and monitoring.</p>
   </section>
 
-  <section id="work">
-    <h2>Selected work</h2>
+  <div class="logos">
+    <div class="wrap">
+      <p>Engineering experience at</p>
+      <ul>
+        <li><span class="co"><img src="https://www.google.com/s2/favicons?domain=hsbc.com&amp;sz=128" alt="HSBC logo" data-mono="HSBC"></span><span>HSBC<small>2026 to now</small></span></li>
+        <li><span class="co"><img src="https://www.google.com/s2/favicons?domain=ukg.com&amp;sz=128" alt="UKG logo" data-mono="UKG"></span><span>UKG<small>2025 to 2026</small></span></li>
+        <li><span class="co"><img src="https://www.google.com/s2/favicons?domain=bny.com&amp;sz=128" alt="BNY logo" data-mono="BNY"></span><span>BNY<small>2022 to 2025</small></span></li>
+        <li><span class="co dark"><img src="assets/thoughtpearl-logo.jpg" alt="ThoughtPearl logo"></span><span>ThoughtPearl<small>2021 to 2022</small></span></li>
+      </ul>
+    </div>
+  </div>
 
-    <article class="entry feature">
-      <div class="meta">2026<br>HSBC</div>
-      <div>
-        <h3>Real-time call transcription</h3>
-        <p class="sub">Speech-to-text for banking contact centres</p>
-        <p>Contact-centre calls are transcribed as they happen, with the agent and the customer on separate channels. I lead the engineering of the service that streams call audio to a speech model and returns text while the call is still in progress. It started as a Whisper and Twilio prototype and now runs in production in two regions.</p>
+  <section class="sec" id="work">
+    <div class="wrap">
+      <div class="head">
+        <div><span class="eyebrow">Featured work</span><h2>Real-time call transcription at HSBC</h2></div>
+        <p>A speech-to-text platform for banking contact centres. Calls are transcribed while they happen, with the agent and the customer on separate channels.</p>
+      </div>
 
-        <figure>
-          <div class="diagram">
-            <svg class="wide" viewBox="0 0 760 250" role="img" aria-label="Call audio flows to a streaming service, then to a speech model on vLLM, which returns a live transcript. All of it runs on AWS ECS and is monitored with Prometheus, Grafana, Splunk and CloudWatch.">
-              <g font-family="IBM Plex Sans, sans-serif" fill="currentColor">
-                <rect x="1" y="1" width="758" height="178" rx="6" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-dasharray="5 5"/>
-                <text x="16" y="24" font-size="14" fill-opacity=".65">AWS ECS, Singapore and UK</text>
-                <g fill="none" stroke="currentColor" stroke-width="1.4">
-                  <rect x="20" y="52" width="150" height="96" rx="5"/>
-                  <rect x="214" y="52" width="160" height="96" rx="5"/>
-                  <rect x="418" y="52" width="150" height="96" rx="5"/>
-                  <rect x="612" y="52" width="128" height="96" rx="5"/>
-                  <path d="M170 100 H206 M374 100 H410 M568 100 H604"/>
-                </g>
-                <path d="M206 95 l8 5 -8 5z M410 95 l8 5 -8 5z M604 95 l8 5 -8 5z"/>
-                <g font-size="16.5" font-weight="600">
-                  <text x="32" y="82">Call audio</text><text x="226" y="82">Streaming service</text><text x="430" y="82">Speech model</text><text x="624" y="82">Transcript</text>
-                </g>
-                <g font-size="14" fill-opacity=".7">
-                  <text x="32" y="104">Agent and customer</text><text x="32" y="122">as two streams</text>
-                  <text x="226" y="104">Python, asyncio</text><text x="226" y="122">WebSocket sessions</text>
-                  <text x="430" y="104">Voxtral Mini 4B</text><text x="430" y="122">on vLLM, GPU</text>
-                  <text x="624" y="104">Partial and final</text><text x="624" y="122">text, while live</text>
-                </g>
-                <rect x="1" y="200" width="758" height="44" rx="6" fill="none" stroke="currentColor" stroke-opacity=".35"/>
-                <text x="16" y="227" font-size="14" fill-opacity=".75">Monitoring: Prometheus, Grafana, Splunk, CloudWatch (latency, GPU memory, open sessions)</text>
+      <div class="case-top">
+        <div class="card case-intro">
+          <div class="co-row"><span class="co md"><img src="https://www.google.com/s2/favicons?domain=hsbc.com&amp;sz=64" alt="" data-mono="H"></span>HSBC, Consultant Specialist AI (AVP)</div>
+          <h3>From a Whisper prototype to a production platform in two regions</h3>
+          <p>I lead the engineering of the service that streams call audio to a speech model and returns text while the call is still running. The first version used Whisper with Twilio Media Streams. The production system serves Voxtral Mini 4B Realtime with vLLM on GPU, behind a Python streaming service on AWS ECS.</p>
+          <p>My work covered model serving, the streaming client and session handling, load testing, capacity planning and monitoring.</p>
+        </div>
+        <div class="card facts">
+          <dl>
+            <div><dt>Status</dt><dd><span class="live"><i></i>In production</span></dd></div>
+            <div><dt>Regions</dt><dd>Singapore, United Kingdom</dd></div>
+            <div><dt>Model</dt><dd>Voxtral Mini 4B Realtime on vLLM</dd></div>
+            <div><dt>Platform</dt><dd>Python asyncio, WebSockets, AWS ECS</dd></div>
+          </dl>
+        </div>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Project details">
+        <button role="tab" id="t1" aria-controls="p1" aria-selected="true">Live demo</button>
+        <button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Architecture</button>
+        <button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">Engineering</button>
+        <button role="tab" id="t4" aria-controls="p4" aria-selected="false" tabindex="-1">Results</button>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1">
+        <div class="card console" id="demo">
+          <div class="bar">
+            <div class="left"><span class="rec"><i></i><span id="recText">Ready</span></span><span id="clock">00:00</span><span>2 channels</span></div>
+            <div class="ctrl"><button type="button" id="play">Play</button><button type="button" id="replay">Restart</button></div>
+          </div>
+          <div class="lanes">
+            <div class="lane agent" id="laneA"><header><b>Agent</b><div class="meter" aria-hidden="true"></div></header><ol class="lines" aria-live="polite"></ol></div>
+            <div class="lane cust" id="laneC"><header><b>Customer</b><div class="meter" aria-hidden="true"></div></header><ol class="lines" aria-live="polite"></ol></div>
+          </div>
+          <div class="note">Simulated with a made-up call to show the behaviour: partial text appears as people speak, then is replaced by final text. No real customer data.</div>
+        </div>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+        <div class="card arch">
+          <svg class="wide" viewBox="0 0 1100 330" role="img" aria-label="Agent and customer audio go to a streaming service on AWS ECS, then to a speech model on vLLM. Partial and final transcripts stream back. Monitoring with Prometheus, Grafana, Splunk and CloudWatch.">
+            <g font-family="Inter, sans-serif">
+              <rect x="250" y="20" width="830" height="220" rx="14" fill="none" stroke="rgba(255,255,255,.14)" stroke-dasharray="6 6"/>
+              <text x="270" y="46" font-size="13" fill="#8E98AB" font-family="JetBrains Mono, monospace">AWS ECS / Singapore and UK</text>
+              <g fill="#131A26" stroke="rgba(255,255,255,.16)">
+                <rect x="20" y="70" width="190" height="56" rx="10"/><rect x="20" y="146" width="190" height="56" rx="10"/>
+                <rect x="290" y="80" width="230" height="112" rx="12"/><rect x="580" y="80" width="230" height="112" rx="12"/>
+                <rect x="870" y="80" width="190" height="112" rx="12"/><rect x="290" y="262" width="770" height="50" rx="10"/>
               </g>
-            </svg>
-            <svg class="tall" viewBox="0 0 300 470" role="img" aria-label="Call audio flows to a streaming service, then to a speech model on vLLM, which returns a live transcript, monitored with Prometheus, Grafana, Splunk and CloudWatch.">
-              <g font-family="IBM Plex Sans, sans-serif" fill="currentColor">
-                <g fill="none" stroke="currentColor" stroke-width="1.4">
-                  <rect x="20" y="10" width="260" height="70" rx="5"/><rect x="20" y="110" width="260" height="70" rx="5"/>
-                  <rect x="20" y="210" width="260" height="70" rx="5"/><rect x="20" y="310" width="260" height="70" rx="5"/>
-                  <path d="M150 80 V102 M150 180 V202 M150 280 V302"/>
-                </g>
-                <path d="M145 102 l5 8 5 -8z M145 202 l5 8 5 -8z M145 302 l5 8 5 -8z"/>
-                <g font-size="15" font-weight="600"><text x="36" y="40">Call audio</text><text x="36" y="140">Streaming service</text><text x="36" y="240">Speech model</text><text x="36" y="340">Transcript</text></g>
-                <g font-size="13" fill-opacity=".7"><text x="36" y="62">Agent and customer streams</text><text x="36" y="162">Python, asyncio, WebSockets</text><text x="36" y="262">Voxtral Mini 4B on vLLM, GPU</text><text x="36" y="362">Partial and final text, live</text></g>
-                <rect x="20" y="400" width="260" height="60" rx="5" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-dasharray="5 5"/>
-                <text x="36" y="425" font-size="13" fill-opacity=".75">AWS ECS, Singapore and UK</text>
-                <text x="36" y="445" font-size="13" fill-opacity=".75">Prometheus, Grafana, Splunk</text>
+              <g fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1.5">
+                <path id="pa" d="M210 98 C250 98 250 120 290 120"/><path id="pc" d="M210 174 C250 174 250 152 290 152"/>
+                <path id="pm" d="M520 136 H580"/><path id="pt" d="M810 136 H870"/>
+                <path d="M405 192 V262 M695 192 V262 M965 192 V262" stroke-dasharray="3 5"/>
               </g>
+              <circle r="4" fill="#7092FF"><animateMotion dur="2.2s" repeatCount="indefinite"><mpath href="#pa"/></animateMotion></circle>
+              <circle r="4" fill="#3CD3B8"><animateMotion dur="2.6s" repeatCount="indefinite" begin=".5s"><mpath href="#pc"/></animateMotion></circle>
+              <circle r="4" fill="#7092FF"><animateMotion dur="1.4s" repeatCount="indefinite"><mpath href="#pm"/></animateMotion></circle>
+              <circle r="4" fill="#3CD3B8"><animateMotion dur="1.4s" repeatCount="indefinite" begin=".7s"><mpath href="#pt"/></animateMotion></circle>
+              <g fill="#E8ECF3" font-size="15" font-weight="600">
+                <text x="40" y="103">Agent audio</text><text x="40" y="179">Customer audio</text>
+                <text x="310" y="114">Streaming service</text><text x="600" y="114">Speech model</text><text x="890" y="114">Transcript</text>
+              </g>
+              <g fill="#8E98AB" font-size="13">
+                <text x="310" y="140">Python, asyncio, uvloop</text><text x="310" y="162">WebSocket session per stream</text>
+                <text x="600" y="140">Voxtral Mini 4B Realtime</text><text x="600" y="162">vLLM on GPU, KV-cache tuned</text>
+                <text x="890" y="140">Partial and final text</text><text x="890" y="162">while the call runs</text>
+                <text x="310" y="292">Monitoring: Prometheus, Grafana, Splunk, CloudWatch (latency, GPU memory, open sessions)</text>
+              </g>
+              <text x="20" y="232" fill="#5E687B" font-size="12" font-family="JetBrains Mono, monospace">Contact-centre call</text>
+            </g>
+          </svg>
+          <svg class="tall" viewBox="0 0 320 560" role="img" aria-label="Call audio goes to a streaming service, then a speech model on vLLM, then a live transcript, monitored with Prometheus, Grafana and Splunk.">
+            <g font-family="Inter, sans-serif">
+              <g fill="#131A26" stroke="rgba(255,255,255,.16)">
+                <rect x="10" y="10" width="300" height="70" rx="10"/><rect x="10" y="120" width="300" height="80" rx="10"/>
+                <rect x="10" y="240" width="300" height="80" rx="10"/><rect x="10" y="360" width="300" height="80" rx="10"/>
+                <rect x="10" y="480" width="300" height="66" rx="10" stroke-dasharray="5 5"/>
+              </g>
+              <g stroke="rgba(255,255,255,.25)" stroke-width="1.5"><path id="v1" d="M160 80 V120"/><path id="v2" d="M160 200 V240"/><path id="v3" d="M160 320 V360"/></g>
+              <circle r="4" fill="#7092FF"><animateMotion dur="1.2s" repeatCount="indefinite"><mpath href="#v1"/></animateMotion></circle>
+              <circle r="4" fill="#7092FF"><animateMotion dur="1.2s" repeatCount="indefinite" begin=".4s"><mpath href="#v2"/></animateMotion></circle>
+              <circle r="4" fill="#3CD3B8"><animateMotion dur="1.2s" repeatCount="indefinite" begin=".8s"><mpath href="#v3"/></animateMotion></circle>
+              <g fill="#E8ECF3" font-size="16" font-weight="600"><text x="28" y="40">Call audio</text><text x="28" y="152">Streaming service</text><text x="28" y="272">Speech model</text><text x="28" y="392">Transcript</text></g>
+              <g fill="#8E98AB" font-size="13.5"><text x="28" y="62">Agent and customer streams</text><text x="28" y="176">Python asyncio, WebSockets</text><text x="28" y="296">Voxtral Mini 4B on vLLM, GPU</text><text x="28" y="416">Partial and final text, live</text>
+              <text x="28" y="508">AWS ECS, Singapore and UK</text><text x="28" y="530">Prometheus, Grafana, Splunk</text></g>
+            </g>
+          </svg>
+          <div class="legend"><span><i style="background:var(--blue)"></i>Agent channel</span><span><i style="background:var(--teal)"></i>Customer channel and transcript</span><span>Simplified view. Internal details are left out.</span></div>
+        </div>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" hidden>
+        <div class="notes">
+          <article class="card note-card"><span class="k">Model serving</span><h4>Whisper to Voxtral on vLLM</h4><p>Moved from the Whisper prototype to Voxtral Mini 4B Realtime served with vLLM, and wrote the streaming client that sends audio and reads text back over one WebSocket per stream.</p></article>
+          <article class="card note-card"><span class="k">GPU memory</span><h4>KV-cache clearing strategy</h4><p>Long calls fill the model's KV cache. I A/B tested silence-based, fixed 30-second and hybrid clearing. A fixed interval cut clear operations by about 72%; we shipped a hybrid with a debounce to keep GPU memory and P99 latency steady.</p></article>
+          <article class="card note-card"><span class="k">Load testing</span><h4>10 hours at 100 concurrent callers</h4><p>Built Locust tests that replay real-length calls, about 4,800 in one run, tracking time to first token, P99 latency, GPU memory and open sessions.</p></article>
+          <article class="card note-card"><span class="k">Capacity and monitoring</span><h4>250 to 1,000 sessions per task</h4><p>Sized memory, file limits and connection spread for each 16 GB ECS task, and set up Prometheus, Grafana, Splunk and CloudWatch dashboards and alerts.</p></article>
+        </div>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p4" aria-labelledby="t4" hidden>
+        <div class="results">
+          <div class="card res"><div class="v">2</div><h4>Regions in production</h4><p>Singapore and the UK, with steady latency.</p></div>
+          <div class="card res"><div class="v">~72%</div><h4>Fewer KV-cache clears</h4><p>Fixed interval against silence detection.</p>
+            <div class="cmp" aria-hidden="true"><div class="r"><span>Silence</span><div class="t"><div class="f" style="width:100%"></div></div></div><div class="r"><span>30s interval</span><div class="t"><div class="f g" style="width:28%"></div></div></div></div></div>
+          <div class="card res"><div class="v">10 h</div><h4>Longest load test</h4><p>100 concurrent callers, about 4,800 calls.</p></div>
+          <div class="card res"><div class="v">1,000</div><h4>Sessions per task, upper target</h4><p>250 to 1,000 per 16 GB ECS task.</p></div>
+        </div>
+      </div>
+
+      <div class="stack" aria-label="Technology used">
+        <span>Python</span><span>asyncio</span><span>uvloop</span><span>WebSockets</span><span>vLLM</span><span>Voxtral</span><span>Whisper</span><span>AWS ECS</span><span>S3</span><span>Prometheus</span><span>Grafana</span><span>Splunk</span><span>CloudWatch</span><span>Locust</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec tight" id="experience">
+    <div class="wrap">
+      <div class="head">
+        <div><span class="eyebrow">Experience</span><h2>Five years in banking and enterprise software</h2></div>
+        <p>Backend services at BNY and UKG, then AI systems at HSBC.</p>
+      </div>
+      <ol class="timeline" reversed>
+        <li class="job">
+          <span class="co"><img src="https://www.google.com/s2/favicons?domain=hsbc.com&amp;sz=128" alt="HSBC logo" data-mono="HSBC"></span>
+          <div class="card">
+            <div class="body">
+              <div class="top"><h3>Consultant Specialist, AI (AVP)<span class="now">Current</span></h3><span class="date">Jan 2026 to now</span></div>
+              <p class="org">HSBC, Pune</p>
+              <ul>
+                <li>Lead engineer on real-time call transcription, live in Singapore and the UK.</li>
+                <li>Serve Voxtral Mini 4B with vLLM, streaming over WebSockets on AWS ECS.</li>
+                <li>Own load testing, capacity planning and monitoring; mentored an intern for six months.</li>
+              </ul>
+            </div>
+            <div class="pic brand"><span class="co"><img src="https://www.google.com/s2/favicons?domain=hsbc.com&amp;sz=128" alt="" data-mono="HSBC"></span></div>
+          </div>
+        </li>
+        <li class="job">
+          <span class="co"><img src="https://www.google.com/s2/favicons?domain=ukg.com&amp;sz=128" alt="UKG logo" data-mono="UKG"></span>
+          <div class="card">
+            <div class="body">
+              <div class="top"><h3>Lead Software Engineer (SDE III)</h3><span class="date">Jul 2025 to Jan 2026</span></div>
+              <p class="org">UKG, Pune</p>
+              <ul>
+                <li>Led User Syncs, keeping employee data accurate in the Schoox learning platform.</li>
+                <li>Built course recommendations based on each person's role and skills.</li>
+                <li>Moved legacy services to Spring Boot microservices with Docker on GCP.</li>
+              </ul>
+            </div>
+            <div class="pic brand"><span class="co"><img src="https://www.google.com/s2/favicons?domain=ukg.com&amp;sz=128" alt="" data-mono="UKG"></span></div>
+          </div>
+        </li>
+        <li class="job">
+          <span class="co"><img src="https://www.google.com/s2/favicons?domain=bny.com&amp;sz=128" alt="BNY logo" data-mono="BNY"></span>
+          <div class="card">
+            <div class="body">
+              <div class="top"><h3>Associate, Full Stack Engineer II</h3><span class="date">Jul 2022 to Jul 2025</span></div>
+              <p class="org">BNY, Pune</p>
+              <ul>
+                <li>Built the DataLake API, a secure layer over MongoDB used by many internal apps.</li>
+                <li>Developed Java and Spring Boot microservices with Spring Data JPA and MySQL.</li>
+                <li>Secured APIs with OAuth2, JWT and Spring Security; ran GitLab CI/CD with Docker.</li>
+              </ul>
+            </div>
+            <div class="pic"><img src="assets/bny-office.jpg" alt="BNY Mellon office sign" loading="lazy" width="970" height="619"></div>
+          </div>
+        </li>
+        <li class="job">
+          <span class="co dark"><img src="assets/thoughtpearl-logo.jpg" alt="ThoughtPearl logo"></span>
+          <div class="card">
+            <div class="body">
+              <div class="top"><h3>Software Developer</h3><span class="date">Jul 2021 to Jun 2022</span></div>
+              <p class="org">ThoughtPearl Infotech</p>
+              <ul><li>Built REST APIs in Spring Boot and an employee records system with role-based access.</li></ul>
+            </div>
+            <div class="pic"><img src="assets/thoughtpearl-banner.jpg" alt="ThoughtPearl banner" loading="lazy" width="1400" height="350" style="object-fit:contain;background:#1a1a1a"></div>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec tight" id="projects">
+    <div class="wrap">
+      <div class="head">
+        <div><span class="eyebrow">Projects</span><h2>Backend systems I've built</h2></div>
+        <p>Data platforms and APIs from BNY, and personal projects on GitHub.</p>
+      </div>
+      <div class="bento">
+        <article class="card proj w4">
+          <div class="media" aria-hidden="true">
+            <svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice"><rect width="800" height="450" fill="#0B0F17"/>
+              <g stroke="rgba(255,255,255,.05)"><path d="M0 75H800M0 150H800M0 225H800M0 300H800M0 375H800M100 0V450M200 0V450M300 0V450M400 0V450M500 0V450M600 0V450M700 0V450"/></g>
+              <g fill="#131A26" stroke="rgba(255,255,255,.18)"><rect x="80" y="105" width="170" height="52" rx="10"/><rect x="80" y="199" width="170" height="52" rx="10"/><rect x="80" y="293" width="170" height="52" rx="10"/><rect x="560" y="170" width="160" height="110" rx="14"/></g>
+              <rect x="350" y="180" width="130" height="90" rx="14" fill="#7092FF"/>
+              <g fill="none" stroke="#7092FF" stroke-width="2"><path d="M250 131 C300 131 300 225 350 225"/><path d="M250 225 H350"/><path d="M250 319 C300 319 300 225 350 225"/></g>
+              <path d="M480 225 H560" stroke="#3CD3B8" stroke-width="2"/>
+              <g font-family="Inter, sans-serif" font-size="16" fill="#E8ECF3" font-weight="600"><text x="102" y="137">Service A</text><text x="102" y="231">Service B</text><text x="102" y="325">Service C</text><text x="372" y="221" fill="#07090E">DataLake</text><text x="372" y="243" fill="#07090E" font-size="13" font-weight="500">API</text><text x="590" y="221">MongoDB</text></g>
+              <g font-family="JetBrains Mono, monospace" font-size="12" fill="#8E98AB"><text x="590" y="244">validated</text><text x="590" y="262">audited</text></g>
             </svg>
           </div>
-          <figcaption>Simplified view of the system. Internal details are left out.</figcaption>
-        </figure>
-
-        <h4>What I worked on</h4>
-        <ul>
-          <li>Moved the model from Whisper to Voxtral Mini 4B Realtime served with vLLM, and wrote the streaming client and session handling.</li>
-          <li>Compared ways of clearing the model's KV cache during long calls. A fixed 30-second interval cut clear operations by about 72% against silence detection; we shipped a hybrid of the two with a debounce.</li>
-          <li>Ran load tests with Locust, including a 10-hour run at 100 concurrent callers (about 4,800 calls), and used the results to plan capacity.</li>
-          <li>Set up dashboards and alerts for latency, GPU memory and open sessions.</li>
-        </ul>
-
-        <h4>Numbers that shaped the design</h4>
-        <table>
-          <tr><th>Regions in production</th><td>Singapore, UK</td></tr>
-          <tr><th>Streams per call</th><td>2 (agent and customer)</td></tr>
-          <tr><th>Longest load test</th><td>10 hours, 100 concurrent callers</td></tr>
-          <tr><th>Capacity target</th><td>250 to 1,000 sessions per 16 GB ECS task</td></tr>
-        </table>
-        <p class="stack"><span>Stack:</span> Python, asyncio, uvloop, WebSockets, vLLM, Voxtral, AWS ECS, S3, Prometheus, Grafana, Splunk, CloudWatch, Locust</p>
+          <div class="txt"><span class="co-tag">BNY</span><h3>DataLake API</h3><p>A central service that internal apps use to store and query structured and semi-structured data, with schema validation, error handling and audit logging in one place.</p>
+            <div class="chips"><span>Java</span><span>Spring Boot</span><span>MongoDB</span><span>GitLab CI/CD</span></div></div>
+        </article>
+        <article class="card proj w2">
+          <div class="media" aria-hidden="true">
+            <svg viewBox="0 0 400 225" preserveAspectRatio="xMidYMid meet">
+              <g fill="#7092FF"><rect x="40" y="130" width="22" height="55" rx="3"/><rect x="72" y="105" width="22" height="80" rx="3"/><rect x="104" y="80" width="22" height="105" rx="3"/><rect x="136" y="115" width="22" height="70" rx="3"/><rect x="168" y="60" width="22" height="125" rx="3"/></g>
+              <path d="M220 160 L255 130 L290 140 L325 95 L360 75" stroke="#3CD3B8" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <path d="M30 185 H370" stroke="rgba(255,255,255,.12)"/>
+            </svg>
+          </div>
+          <div class="txt" style="flex:0 0 auto"><span class="co-tag">BNY</span><h3>App Usage API</h3><p>Records how people use an app and lets teams query it by date, user or session.</p>
+            <div class="chips"><span>Java</span><span>MongoDB</span><span>REST</span></div></div>
+        </article>
+        <article class="card proj w3">
+          <div class="media"><img src="assets/employee.jpg" alt="Employee Management System" loading="lazy" width="900" height="600"></div>
+          <div class="txt"><span class="co-tag">Personal</span><h3>Employee Management System</h3><p>Employee records with separate access for administrators and managers. Spring Boot API with an Angular front end.</p>
+            <a class="src" href="https://github.com/ApurvMishra2209/Employee-Management-Api" target="_blank" rel="noopener">Source on GitHub</a>
+            <div class="chips"><span>Java</span><span>Spring Boot</span><span>MySQL</span><span>Angular</span></div></div>
+        </article>
+        <article class="card proj w3">
+          <div class="media"><img src="assets/ekart.jpg" alt="Ekart" loading="lazy" width="900" height="450"></div>
+          <div class="txt"><span class="co-tag">Personal</span><h3>Ekart</h3><p>An online shopping app with a Spring Boot REST backend and an animated HTML and CSS front end.</p>
+            <div class="chips"><span>Java</span><span>Spring Boot</span><span>REST</span><span>HTML/CSS</span></div></div>
+        </article>
       </div>
-    </article>
-
-    <article class="entry">
-      <div class="meta">2025<br>UKG</div>
-      <div>
-        <h3>User Syncs and learning recommendations</h3>
-        <p class="sub">Employee data sync for the Schoox learning platform</p>
-        <p>Led the service that keeps employee records in Schoox in step with the source HR data, and added course recommendations based on a person's role and skills. Learning assignments for enterprise customers are created through the Schoox APIs. Parts of the older monolith were moved to Spring Boot services on GCP.</p>
-        <p class="stack"><span>Stack:</span> Java, Spring Boot, Docker, GCP, REST</p>
-      </div>
-    </article>
-
-    <article class="entry">
-      <div class="meta">2022–2025<br>BNY</div>
-      <div>
-        <h3>DataLake API</h3>
-        <p class="sub">Shared data access layer over MongoDB</p>
-        <p>A central service that internal applications use to store and query structured and semi-structured data, instead of each team talking to MongoDB directly. It covers reads, writes, bulk updates and new collections, with schema validation, error handling and audit logging in one place. I also built an API that records application usage and lets teams query it by date, user or session.</p>
-        <p class="stack"><span>Stack:</span> Java, Spring Boot, MongoDB, MySQL, Spring Security, OAuth2, GitLab CI/CD</p>
-      </div>
-    </article>
-
-    <article class="entry">
-      <div class="meta">Personal</div>
-      <div>
-        <h3>Employee Management System</h3>
-        <p class="sub"><a href="https://github.com/ApurvMishra2209/Employee-Management-Api" target="_blank" rel="noopener">Source on GitHub</a></p>
-        <p>A records app with separate access for administrators and managers, built with a Spring Boot API and an Angular front end.</p>
-        <p class="stack"><span>Stack:</span> Java, Spring Boot, MySQL, Angular</p>
-      </div>
-    </article>
+    </div>
   </section>
 
-  <section id="experience">
-    <h2>Experience</h2>
-    <ul class="list">
-      <li><span class="meta">Jan 2026 – now</span><span><b>Consultant Specialist, AI (AVP)</b>, HSBC</span></li>
-      <li><span class="meta">Jul 2025 – Jan 2026</span><span><b>Lead Software Engineer (SDE III)</b>, UKG</span></li>
-      <li><span class="meta">Jul 2022 – Jul 2025</span><span><b>Associate, Full Stack Engineer II</b>, BNY</span></li>
-      <li><span class="meta">Jul 2021 – Jun 2022</span><span><b>Software Developer</b>, ThoughtPearls Infotech</span></li>
-    </ul>
+  <section class="sec tight" id="skills">
+    <div class="wrap">
+      <div class="head">
+        <div><span class="eyebrow">Skills</span><h2>Tools I use every week</h2></div>
+        <p>Grouped by where they sit in a system.</p>
+      </div>
+      <div class="skills">
+        <div class="card sk"><h3>Languages and frameworks</h3><ul>
+          <li><span class="ic"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/java/java-original.svg" alt="" data-mono="J"></span>Java</li>
+          <li><span class="ic"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/python/python-original.svg" alt="" data-mono="Py"></span>Python</li>
+          <li><span class="ic"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/spring/spring-original.svg" alt="" data-mono="Sp"></span>Spring Boot</li>
+          <li><span class="ic">io</span>asyncio</li>
+          <li><span class="ic"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/javascript/javascript-original.svg" alt="" data-mono="JS"></span>JavaScript</li>
+          <li><span class="ic"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/angular/angular-original.svg" alt="" data-mono="Ng"></span>Angular</li>
+        </ul></div>
+        <div class="card sk"><h3>AI and streaming</h3><ul>
+          <li><span class="ic">vL</span>vLLM</li>
+          <li><span class="ic">LM</span>LLM serving</li>
+          <li><span class="ic">Vx</span>Voxtral</li>
+          <li><span class="ic">Wh</span>Whisper</li>
+          <li><span class="ic">WS</span>WebSockets</li>
+          <li><span class="ic"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/apachekafka/apachekafka-original.svg" alt="" data-mono="K"></span>Kafka</li>
+        </ul></div>
+        <div class="card sk"><h3>Cloud and delivery</h3><ul>
+          <li><span class="ic">AWS</span>AWS ECS, S3</li>
+          <li><span class="ic"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/googlecloud/googlecloud-original.svg" alt="" data-mono="GC"></span>GCP</li>
+          <li><span class="ic"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/docker/docker-original.svg" alt="" data-mono="D"></span>Docker</li>
+          <li><span class="ic"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/gitlab/gitlab-original.svg" alt="" data-mono="GL"></span>GitLab CI/CD</li>
+          <li><span class="ic"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/githubactions/githubactions-original.svg" alt="" data-mono="GA"></span>GitHub Actions</li>
+          <li><span class="ic">SQ</span>SonarQube</li>
+        </ul></div>
+        <div class="card sk"><h3>Data</h3><ul>
+          <li><span class="ic"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/mongodb/mongodb-original.svg" alt="" data-mono="M"></span>MongoDB</li>
+          <li><span class="ic"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/mysql/mysql-original.svg" alt="" data-mono="My"></span>MySQL</li>
+        </ul></div>
+        <div class="card sk"><h3>Observability and testing</h3><ul>
+          <li><span class="ic"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/prometheus/prometheus-original.svg" alt="" data-mono="Pr"></span>Prometheus</li>
+          <li><span class="ic"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/grafana/grafana-original.svg" alt="" data-mono="Gr"></span>Grafana</li>
+          <li><span class="ic">Sp</span>Splunk</li>
+          <li><span class="ic">Lo</span>Locust</li>
+        </ul></div>
+        <div class="card sk"><h3>Security</h3><ul>
+          <li><span class="ic">OA</span>OAuth2</li>
+          <li><span class="ic">JWT</span>JWT</li>
+          <li><span class="ic">SS</span>Spring Security</li>
+          <li><span class="ic">TLS</span>SSL/TLS</li>
+        </ul></div>
+      </div>
+    </div>
   </section>
 
-  <section id="skills">
-    <h2>Tools I use</h2>
-    <ul class="list">
-      <li><span class="meta">Languages</span><span>Java, Python, SQL, JavaScript, C++</span></li>
-      <li><span class="meta">Backend</span><span>Spring Boot, microservices, REST, WebSockets, asyncio, Kafka</span></li>
-      <li><span class="meta">AI</span><span>vLLM, speech-to-text models (Voxtral, Whisper), LLM serving and GPU memory tuning</span></li>
-      <li><span class="meta">Cloud</span><span>AWS (ECS, S3, IAM, CloudWatch), GCP, Docker, GitLab CI/CD, GitHub Actions</span></li>
-      <li><span class="meta">Data</span><span>MongoDB, MySQL</span></li>
-      <li><span class="meta">Operations</span><span>Prometheus, Grafana, Splunk, Locust, SonarQube</span></li>
-    </ul>
+  <section class="sec tight" id="recognition">
+    <div class="wrap">
+      <div class="head">
+        <div><span class="eyebrow">Recognition</span><h2>Awards, education and certificates</h2></div>
+      </div>
+      <div class="recog">
+        <figure class="card award"><img src="assets/award.jpg" alt="Award for Excellence trophy from Shri Ram Group" width="700" height="863"><figcaption><b>Award for Excellence</b><span>Shri Ram Group, Jabalpur</span></figcaption></figure>
+        <div class="rcol">
+          <div class="wins">
+            <div class="card win"><div class="v">632</div><span>All India rank, CodeChef May Lunchtime 2024, out of 9,300+</span></div>
+            <div class="card win"><div class="v">9.2</div><span>CGPA, Master of Computer Applications</span></div>
+          </div>
+          <div class="card list">
+            <h3>Education</h3>
+            <ul>
+              <li><span>MCA, Shri Ram Institute of Technology, Jabalpur</span><span>2020 to 2022</span></li>
+              <li><span>BSc Computer Science, Govt. Model Science College</span><span>2020</span></li>
+            </ul>
+            <h3>Certificates</h3>
+            <ul>
+              <li><span>AWS Cloud Practitioner Essentials</span><a href="https://drive.google.com/file/d/1ZeZQT_yLZB0JTVg9Jrwa65OVKfG4vjLD/view?usp=sharing" target="_blank" rel="noopener">View</a></li>
+              <li><span>SQL, University of Michigan</span><a href="https://drive.google.com/file/d/1xZ-meQxUwCLOKGrqbLJg-Nc8IGzxi7dq/view?usp=drivesdk" target="_blank" rel="noopener">View</a></li>
+              <li><span>Tableau</span><a href="https://drive.google.com/file/d/1RVFhxg1zXWmQ2e7Ua2UFkQ141fKOv6tP/view?usp=sharing" target="_blank" rel="noopener">View</a></li>
+              <li><span>Java, HackerRank</span><a href="https://drive.google.com/file/d/1xfyr1CFl7DAFuLfPKAbHIZSbhMAuK-Eu/view?usp=sharing" target="_blank" rel="noopener">View</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
   </section>
 
-  <section id="education">
-    <h2>Education and certificates</h2>
-    <ul class="list">
-      <li><span class="meta">2020 – 2022</span><span><b>Master of Computer Applications</b>, Shri Ram Institute of Technology, Jabalpur. CGPA 9.2</span></li>
-      <li><span class="meta">2020</span><span><b>BSc, Computer Science</b>, Govt. Model Science College, Jabalpur</span></li>
-      <li><span class="meta">Certificates</span><span>
-        <a href="https://drive.google.com/file/d/1ZeZQT_yLZB0JTVg9Jrwa65OVKfG4vjLD/view?usp=sharing" target="_blank" rel="noopener">AWS Cloud Practitioner Essentials</a>,
-        <a href="https://drive.google.com/file/d/1xZ-meQxUwCLOKGrqbLJg-Nc8IGzxi7dq/view?usp=drivesdk" target="_blank" rel="noopener">SQL (University of Michigan)</a>,
-        <a href="https://drive.google.com/file/d/1RVFhxg1zXWmQ2e7Ua2UFkQ141fKOv6tP/view?usp=sharing" target="_blank" rel="noopener">Tableau</a>,
-        <a href="https://drive.google.com/file/d/1xfyr1CFl7DAFuLfPKAbHIZSbhMAuK-Eu/view?usp=sharing" target="_blank" rel="noopener">Java (HackerRank)</a></span></li>
-      <li><span class="meta">Other</span><span>CodeChef May Lunchtime 2024: rank 632 in India. Award for Excellence, Shri Ram Group.</span></li>
-    </ul>
+  <section class="sec tight" id="contact">
+    <div class="wrap">
+      <div class="card contact">
+        <div>
+          <span class="eyebrow">Contact</span>
+          <h2>Let's talk about AI and backend engineering.</h2>
+          <p>Open to AI Engineer, Forward Deployed Engineer and senior backend roles.</p>
+        </div>
+        <div>
+          <a class="mail" href="mailto:apurv3666@gmail.com">apurv3666@gmail.com</a>
+          <div class="social">
+            <a class="btn btn-main" href="Apurv_Mishra_Resume.pdf" target="_blank" rel="noopener">Download resume</a>
+            <a class="btn btn-line" href="https://www.linkedin.com/in/apurv-mishra-sde" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="btn btn-line" href="https://github.com/ApurvMishra2209" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+      </div>
+    </div>
   </section>
-
-  <footer>
-    <span>Apurv Mishra</span>
-    <span><a href="mailto:apurv3666@gmail.com">apurv3666@gmail.com</a></span>
-  </footer>
 </main>
+
+<footer><div class="wrap"><span>Apurv Mishra, Pune, India</span><span>Updated December 2026</span></div></footer>
+
+<script>
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  document.querySelectorAll('img[data-mono]').forEach(function(img){
+    function swap(){var s=document.createElement('span');s.className='mono';s.textContent=img.getAttribute('data-mono');img.replaceWith(s)}
+    if(img.complete&&img.naturalWidth===0)swap();else img.addEventListener('error',swap);
+  });
+
+  var bar=document.getElementById('progress');
+  addEventListener('scroll',function(){var h=document.documentElement;bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+
+  document.querySelectorAll('.card').forEach(function(c){
+    c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--x',(e.clientX-r.left)+'px');c.style.setProperty('--y',(e.clientY-r.top)+'px')});
+  });
+
+  var cv=document.getElementById('waves'),cx=cv.getContext('2d'),W,H,t=0,vis=true;
+  function size(){var d=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);draw()}
+  var lines=[{c:'rgba(112,146,255,.55)',a:28,f:.010,s:.9,o:0},{c:'rgba(60,211,184,.45)',a:20,f:.014,s:1.3,o:2},{c:'rgba(255,255,255,.18)',a:36,f:.007,s:.6,o:4}];
+  function draw(){
+    cx.clearRect(0,0,W,H);
+    lines.forEach(function(l){
+      cx.beginPath();cx.lineWidth=1.4;cx.strokeStyle=l.c;
+      for(var x=0;x<=W;x+=4){
+        var env=Math.sin(x/W*Math.PI);
+        var y=H*.55+env*(l.a*Math.sin(x*l.f+t*l.s+l.o)+l.a*.45*Math.sin(x*l.f*2.7-t*l.s*1.3));
+        x?cx.lineTo(x,y):cx.moveTo(x,y);
+      }
+      cx.stroke();
+    });
+  }
+  size();addEventListener('resize',size);
+  if(!reduce){
+    new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe(cv);
+    (function loop(){if(vis){t+=.02;draw()}requestAnimationFrame(loop)})();
+  }else{
+    document.querySelectorAll('animateMotion').forEach(function(a){a.parentNode.remove()});
+  }
+
+  var tabs=[].slice.call(document.querySelectorAll('[role=tab]'));
+  function select(tab){
+    tabs.forEach(function(t){var on=t===tab;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=!on});
+  }
+  tabs.forEach(function(tab,i){
+    tab.addEventListener('click',function(){select(tab)});
+    tab.addEventListener('keydown',function(e){
+      var n=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;
+      if(n){var nt=tabs[(i+n+tabs.length)%tabs.length];select(nt);nt.focus()}
+    });
+  });
+
+  var demo=document.getElementById('demo'),lanes={A:document.getElementById('laneA'),C:document.getElementById('laneC')};
+  ['A','C'].forEach(function(k){var m=lanes[k].querySelector('.meter');for(var i=0;i<16;i++)m.appendChild(document.createElement('span'))});
+  var script=[
+    ['A','Good afternoon, thanks for calling. How can I help you today?'],
+    ['C','Hi, I see a card payment from last night that I do not recognise.'],
+    ['A','I can help with that. Could you confirm your date of birth for me?'],
+    ['C','Sure, it is the fourteenth of March.'],
+    ['A','Thank you. I can see a pending online payment. Was that you?'],
+    ['C','No, that was not me. Can you block the card please?'],
+    ['A','Done. The card is blocked and a new one will reach you in five working days.'],
+    ['C','Great, thank you so much.']
+  ];
+  var play=document.getElementById('play'),recText=document.getElementById('recText'),clock=document.getElementById('clock');
+  function fresh(){return{i:0,w:0,playing:false,timer:null,t0:0,el:0,li:null}}
+  var st=fresh();
+  function fmt(s){s=Math.floor(s);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+  function now(){return st.el+(st.playing?(performance.now()-st.t0)/1000:0)}
+  function ui(){
+    demo.classList.toggle('playing',st.playing);
+    var done=st.i>=script.length;
+    recText.textContent=st.playing?'Transcribing':done?'Call ended':(st.i||st.w)?'Paused':'Ready';
+    play.textContent=st.playing?'Pause':done?'Play again':(st.i||st.w)?'Resume':'Play';
+  }
+  function reset(){clearTimeout(st.timer);st=fresh();['A','C'].forEach(function(k){lanes[k].querySelector('.lines').innerHTML='';lanes[k].classList.remove('on')});clock.textContent='00:00';ui()}
+  function start(){st.t0=performance.now();st.playing=true;ui();step()}
+  function step(){
+    if(!st.playing)return;
+    if(st.i>=script.length){st.el=now();st.playing=false;lanes.A.classList.remove('on');lanes.C.classList.remove('on');ui();return}
+    var ln=script[st.i],lane=lanes[ln[0]],other=lanes[ln[0]==='A'?'C':'A'],words=ln[1].split(' ');
+    lane.classList.add('on');other.classList.remove('on');
+    if(st.w===0){
+      st.li=document.createElement('li');
+      st.li.innerHTML='<span class="t">'+fmt(now())+'</span><span class="x partial"></span><span class="tag">partial</span>';
+      var list=lane.querySelector('.lines');list.appendChild(st.li);
+      while(list.children.length>4)list.removeChild(list.firstChild);
+    }
+    st.w++;
+    st.li.querySelector('.x').textContent=words.slice(0,st.w).join(' ');
+    if(st.w>=words.length){
+      st.li.querySelector('.x').classList.remove('partial');
+      var tg=st.li.querySelector('.tag');tg.textContent='final';tg.classList.add('final');
+      st.i++;st.w=0;st.timer=setTimeout(step,650);
+    }else st.timer=setTimeout(step,170+Math.random()*90);
+  }
+  setInterval(function(){
+    ['A','C'].forEach(function(k){var on=st.playing&&lanes[k].classList.contains('on');lanes[k].querySelectorAll('.meter span').forEach(function(s){s.style.height=(on?15+Math.random()*85:15)+'%'})});
+    if(st.playing)clock.textContent=fmt(now());
+  },reduce?600:110);
+  play.addEventListener('click',function(){
+    if(st.i>=script.length){reset();start();return}
+    if(st.playing){st.el=now();st.playing=false;clearTimeout(st.timer);ui()}else start();
+  });
+  document.getElementById('replay').addEventListener('click',function(){reset();start()});
+  if(!reduce&&'IntersectionObserver' in window){
+    var seen=false;
+    new IntersectionObserver(function(e){if(e[0].isIntersecting&&!seen){seen=true;start()}},{threshold:.4}).observe(demo);
+  }
+})();
+</script>
 </body>
 </html>
